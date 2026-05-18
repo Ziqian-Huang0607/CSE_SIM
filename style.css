@@ -1,0 +1,1437 @@
+/* =================================================================
+   Cognitive Synthesis Engine v2 — Strategic Planning Tool
+   Professional Clinical White-Background Stylesheet
+   ================================================================= */
+
+/* -----------------------------------------------------------------
+   CSS Custom Properties — Color Palette & Design Tokens
+   ----------------------------------------------------------------- */
+:root {
+  /* Base backgrounds */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --bg-hover: #f1f3f5;
+
+  /* Borders */
+  --border: #dee2e6;
+  --border-light: #e9ecef;
+
+  /* Text */
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-muted: #6c757d;
+  --text-placeholder: #adb5bd;
+
+  /* Navy accent (primary) */
+  --navy: #1a365d;
+  --navy-light: #2c4a7c;
+  --navy-dark: #0f2744;
+
+  /* Status colors */
+  --success: #28a745;
+  --success-bg: #d4edda;
+  --warning: #f0ad4e;
+  --warning-bg: #fff3cd;
+  --danger: #dc3545;
+  --danger-bg: #f8d7da;
+  --info: #17a2b8;
+  --info-bg: #d1ecf1;
+
+  /* Node type colors */
+  --color-stakeholder: #4a9eff;
+  --color-objective: #28a745;
+  --color-resource: #c9a84c;
+  --color-risk: #dc3545;
+  --color-action: #b07aa1;
+
+  /* Edge colors */
+  --edge-influences: #c9a84c;
+  --edge-depends: #f0ad4e;
+  --edge-conflicts: #dc3545;
+  --edge-aligns: #28a745;
+  --edge-requires: #b07aa1;
+}
+
+/* -----------------------------------------------------------------
+   Global Reset & Base
+   ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+/* -----------------------------------------------------------------
+   Top Navigation Bar
+   ----------------------------------------------------------------- */
+.top-bar {
+  height: 50px;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.top-bar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-bar .brand-badge {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.top-bar .brand-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.top-bar .operation-name {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  width: 250px;
+  outline: none;
+}
+
+.top-bar .operation-name::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.top-bar .top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* -----------------------------------------------------------------
+   Main Layout — Three-Column Panel System
+   ----------------------------------------------------------------- */
+.main-layout {
+  display: flex;
+  height: calc(100vh - 50px);
+  overflow: hidden;
+}
+
+/* -----------------------------------------------------------------
+   Panels
+   ----------------------------------------------------------------- */
+.panel-left {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-center {
+  flex: 1;
+  background: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-right {
+  width: 500px;
+  flex-shrink: 0;
+  background: var(--bg-primary);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* -----------------------------------------------------------------
+   Tab Bar
+   ----------------------------------------------------------------- */
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  color: var(--navy);
+  background: var(--bg-hover);
+}
+
+.tab-btn.active {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+  background: var(--bg-primary);
+}
+
+.tab-panel {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* -----------------------------------------------------------------
+   Section Cards (form containers)
+   ----------------------------------------------------------------- */
+.section-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--navy);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* -----------------------------------------------------------------
+   Form Grid (2-column label/input layout)
+   ----------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.form-grid label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: right;
+}
+
+.form-grid input,
+.form-grid select {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  background: white;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.1);
+}
+
+/* -----------------------------------------------------------------
+   Buttons
+   ----------------------------------------------------------------- */
+button {
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  outline: none;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-row {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-row button {
+  flex: 1;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--navy-light);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+}
+
+.btn-danger {
+  background: white;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: white;
+}
+
+/* -----------------------------------------------------------------
+   Graph Container & Controls
+   ----------------------------------------------------------------- */
+#cy {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-secondary);
+}
+
+.graph-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.graph-controls button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 4px;
+}
+
+.graph-controls button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.graph-legend {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.legend-item .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* -----------------------------------------------------------------
+   Right Panel — Analysis Output
+   ----------------------------------------------------------------- */
+#analysis-output {
+  padding: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.empty-state p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.empty-state .hint {
+  font-size: 11px;
+  color: var(--text-placeholder);
+}
+
+/* -----------------------------------------------------------------
+   Analysis Section
+   ----------------------------------------------------------------- */
+.analysis-section {
+  margin-bottom: 24px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.section-header {
+  background: var(--bg-secondary);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-header h2 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.badge-blue {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.badge-green {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-amber {
+  background: var(--warning-bg);
+  color: #856404;
+}
+
+.badge-red {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.section-content {
+  padding: 16px;
+}
+
+/* -----------------------------------------------------------------
+   Metrics / Summary Cards
+   ----------------------------------------------------------------- */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.metric-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* -----------------------------------------------------------------
+   Data Tables
+   ----------------------------------------------------------------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.data-table th {
+  background: var(--bg-secondary);
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border);
+}
+
+.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+}
+
+.data-table tr:hover {
+  background: var(--bg-hover);
+}
+
+.data-table .cell-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.data-table .mini-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--navy);
+}
+
+/* -----------------------------------------------------------------
+   COA (Course of Action) Cards
+   ----------------------------------------------------------------- */
+.coa-card {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.coa-header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.coa-header .coa-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.coa-feasibility-high .coa-header {
+  background: var(--success-bg);
+  border-left: 4px solid var(--success);
+}
+
+.coa-feasibility-medium .coa-header {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--warning);
+}
+
+.coa-feasibility-low .coa-header {
+  background: var(--danger-bg);
+  border-left: 4px solid var(--danger);
+}
+
+.coa-feasibility-score {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.feasibility-high {
+  background: var(--success);
+  color: white;
+}
+
+.feasibility-medium {
+  background: var(--warning);
+  color: #212529;
+}
+
+.feasibility-low {
+  background: var(--danger);
+  color: white;
+}
+
+.coa-body {
+  padding: 16px;
+}
+
+.coa-section {
+  margin-bottom: 14px;
+}
+
+.coa-section h4 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+/* -----------------------------------------------------------------
+   Phase Blocks
+   ----------------------------------------------------------------- */
+.phase-block {
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.phase-header {
+  background: var(--bg-secondary);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.phase-title {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.phase-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--navy);
+  color: white;
+}
+
+.phase-content {
+  padding: 12px;
+}
+
+/* -----------------------------------------------------------------
+   Risk Rows
+   ----------------------------------------------------------------- */
+.risk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.risk-high {
+  background: var(--danger-bg);
+}
+
+.risk-medium {
+  background: var(--warning-bg);
+}
+
+.risk-low {
+  background: var(--success-bg);
+}
+
+.risk-prob,
+.risk-impact {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+/* -----------------------------------------------------------------
+   Progress Bars
+   ----------------------------------------------------------------- */
+.progress-bar {
+  height: 8px;
+  background: var(--border-light);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+/* -----------------------------------------------------------------
+   Template Buttons
+   ----------------------------------------------------------------- */
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.template-btn {
+  text-align: left;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.template-btn:hover {
+  border-color: var(--navy);
+  background: var(--bg-secondary);
+}
+
+.help-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* -----------------------------------------------------------------
+   Toast Notifications
+   ----------------------------------------------------------------- */
+#toast-container {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toast {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast-success {
+  background: var(--success-bg);
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.toast-error {
+  background: var(--danger-bg);
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.toast-info {
+  background: var(--info-bg);
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* -----------------------------------------------------------------
+   Scrollbars
+   ----------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* -----------------------------------------------------------------
+   Selected Editor (inline form for selected node/edge)
+   ----------------------------------------------------------------- */
+#selected-editor {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 12px;
+}
+
+#selected-editor .section-title {
+  margin-bottom: 10px;
+}
+
+/* -----------------------------------------------------------------
+   Status Badges
+   ----------------------------------------------------------------- */
+.status-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-critical {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-high {
+  background: #ffe0b2;
+  color: #e65100;
+}
+
+.status-medium {
+  background: var(--warning-bg);
+  color: #856404;
+}
+
+.status-low {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-planned {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.status-active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-completed {
+  background: #e8e8e8;
+  color: var(--text-muted);
+}
+
+/* -----------------------------------------------------------------
+   Node type color dots (for legend and inline use)
+   ----------------------------------------------------------------- */
+.dot-stakeholder {
+  background: var(--color-stakeholder);
+}
+
+.dot-objective {
+  background: var(--color-objective);
+}
+
+.dot-resource {
+  background: var(--color-resource);
+}
+
+.dot-risk {
+  background: var(--color-risk);
+}
+
+.dot-action {
+  background: var(--color-action);
+}
+
+/* -----------------------------------------------------------------
+   Edit Form Grid (injected by JS for selected element editor)
+   ----------------------------------------------------------------- */
+.edit-form-grid {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 8px 10px;
+  align-items: center;
+}
+.edit-form-grid label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: right;
+}
+.edit-form-grid input,
+.edit-form-grid select {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  background: white;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+}
+.edit-form-grid input:focus,
+.edit-form-grid select:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.1);
+}
+
+/* Dynamic field container */
+#node-dynamic-fields {
+  margin-top: 8px;
+}
+#node-dynamic-fields .dynamic-label {
+  grid-column: 1;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: right;
+}
+#node-dynamic-fields .dynamic-input {
+  grid-column: 2;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  background: white;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+}
+#node-dynamic-fields .dynamic-input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.1);
+}
+#node-dynamic-fields input[type="range"] {
+  width: 80%;
+  vertical-align: middle;
+}
+#node-dynamic-fields input[type="range"] + span {
+  display: inline-block;
+  width: 20%;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  vertical-align: middle;
+}
+
+/* -----------------------------------------------------------------
+   Brand / Top Bar extras
+   ----------------------------------------------------------------- */
+.top-bar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top-bar .brand-badge {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: white;
+}
+.top-bar .brand-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: white;
+}
+.top-bar .operation-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+}
+.top-bar .operation-field label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.top-bar .top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* -----------------------------------------------------------------
+   Responsive
+   ----------------------------------------------------------------- */
+@media (max-width: 1280px) {
+  .main-layout {
+    min-width: 1280px;
+  }
+}
+
+
+/* #############################################################################
+   END OF EXISTING STYLES — TUTORIAL SYSTEM STYLES APPENDED BELOW
+   ############################################################################# */
+
+
+/* =================================================================
+   TUTORIAL SYSTEM — Modals, Guided Tour, Tooltips, Learn Tab
+   ================================================================= */
+
+/* -----------------------------------------------------------------
+   Modal Overlay & Container
+   ----------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: modalFadeIn 0.2s ease;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-container {
+  background: var(--bg-primary);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  width: 600px;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideIn 0.25s ease;
+}
+@keyframes modalSlideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-container.modal-large {
+  width: 800px;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+}
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 0;
+  line-height: 1;
+}
+.modal-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.modal-lead {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.modal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.modal-section {
+  padding: 14px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  border-left: 3px solid var(--navy);
+}
+.modal-section h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.modal-section ul,
+.modal-section ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.modal-section li {
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.modal-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-right: auto;
+}
+.modal-checkbox-label input {
+  cursor: pointer;
+}
+
+/* -----------------------------------------------------------------
+   Guided Tour — Spotlight & Tooltip
+   ----------------------------------------------------------------- */
+.tour-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 20000;
+  pointer-events: none;
+}
+.tour-overlay.active {
+  pointer-events: all;
+}
+.tour-spotlight {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55), 0 0 20px rgba(26, 54, 93, 0.3);
+  border: 2px solid var(--navy);
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 20001;
+  pointer-events: none;
+}
+.tour-tooltip {
+  position: absolute;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  width: 340px;
+  z-index: 20002;
+  pointer-events: all;
+  animation: tooltipPop 0.25s ease;
+}
+@keyframes tooltipPop {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.tour-tooltip-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.tour-tooltip-body {
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.tour-tooltip-body strong {
+  color: var(--navy);
+}
+.tour-tooltip-footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 11px;
+}
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 5px 8px;
+}
+.btn-text:hover {
+  color: var(--navy);
+}
+
+/* -----------------------------------------------------------------
+   Learn Tab — Tutorial Content
+   ----------------------------------------------------------------- */
+.tutorial-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tutorial-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 12px;
+}
+.btn-icon {
+  font-size: 14px;
+}
+.tutorial-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tutorial-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tutorial-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.tutorial-relation-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: white;
+  flex-shrink: 0;
+  margin-top: 1px;
+  letter-spacing: 0.3px;
+}
+.tutorial-item-content {
+  color: var(--text-secondary);
+}
+.tutorial-item-content strong {
+  color: var(--text-primary);
+}
+
+/* -----------------------------------------------------------------
+   Workflow Steps
+   ----------------------------------------------------------------- */
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.workflow-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.workflow-number {
+  width: 28px;
+  height: 28px;
+  background: var(--navy);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.workflow-content strong {
+  font-size: 12px;
+  color: var(--navy);
+  display: block;
+  margin-bottom: 3px;
+}
+.workflow-content p {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* -----------------------------------------------------------------
+   Keyboard Shortcuts
+   ----------------------------------------------------------------- */
+.shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.shortcut-row kbd {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: 0 1px 0 var(--border);
+  min-width: 60px;
+  text-align: center;
+}
+
+/* -----------------------------------------------------------------
+   Contextual Help Tooltips
+   ----------------------------------------------------------------- */
+[data-help] {
+  position: relative;
+}
+[data-help]::after {
+  content: attr(data-help);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background: var(--navy);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  z-index: 5000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+[data-help]:hover::after {
+  opacity: 1;
+}
+[data-help]::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-2px);
+  border: 5px solid transparent;
+  border-top-color: var(--navy);
+  z-index: 5001;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+[data-help]:hover::before {
+  opacity: 1;
+}
+
+/* -----------------------------------------------------------------
+   Help Button
+   ----------------------------------------------------------------- */
+#help-btn {
+  padding: 7px 14px;
+  font-size: 11px;
+}
